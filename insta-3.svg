@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Merino Crew Knit">
+  <defs>
+    <linearGradient id="bg10" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d211c"/><stop offset="1" stop-color="#0c0f0b"/>
+    </linearGradient>
+    <radialGradient id="vig10" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#000" stop-opacity="0.30"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg10)"/>
+  <rect width="600" height="800" fill="url(#vig10)"/>
+  <circle cx="73%" cy="4%" r="1" fill="#fff" opacity="0.037"/><circle cx="73%" cy="1%" r="1" fill="#fff" opacity="0.028"/><circle cx="62%" cy="35%" r="1" fill="#fff" opacity="0.046"/><circle cx="20%" cy="4%" r="1" fill="#fff" opacity="0.041"/><circle cx="41%" cy="9%" r="1" fill="#fff" opacity="0.03"/><circle cx="95%" cy="46%" r="1" fill="#fff" opacity="0.022"/><circle cx="17%" cy="77%" r="1" fill="#fff" opacity="0.034"/><circle cx="53%" cy="36%" r="1" fill="#fff" opacity="0.053"/><circle cx="33%" cy="58%" r="1" fill="#fff" opacity="0.027"/><circle cx="38%" cy="84%" r="1" fill="#fff" opacity="0.035"/><circle cx="58%" cy="98%" r="1" fill="#fff" opacity="0.054"/><circle cx="30%" cy="56%" r="1" fill="#fff" opacity="0.045"/><circle cx="5%" cy="74%" r="1" fill="#fff" opacity="0.02"/><circle cx="17%" cy="24%" r="1" fill="#fff" opacity="0.058"/><circle cx="38%" cy="68%" r="1" fill="#fff" opacity="0.035"/><circle cx="30%" cy="40%" r="1" fill="#fff" opacity="0.047"/><circle cx="57%" cy="55%" r="1" fill="#fff" opacity="0.039"/><circle cx="83%" cy="74%" r="1" fill="#fff" opacity="0.033"/><circle cx="64%" cy="20%" r="1" fill="#fff" opacity="0.054"/><circle cx="52%" cy="30%" r="1" fill="#fff" opacity="0.021"/><circle cx="63%" cy="38%" r="1" fill="#fff" opacity="0.053"/><circle cx="84%" cy="9%" r="1" fill="#fff" opacity="0.041"/><circle cx="10%" cy="19%" r="1" fill="#fff" opacity="0.035"/><circle cx="47%" cy="76%" r="1" fill="#fff" opacity="0.026"/><circle cx="99%" cy="98%" r="1" fill="#fff" opacity="0.024"/><circle cx="21%" cy="24%" r="1" fill="#fff" opacity="0.058"/><circle cx="55%" cy="53%" r="1" fill="#fff" opacity="0.038"/><circle cx="87%" cy="35%" r="1" fill="#fff" opacity="0.026"/><circle cx="66%" cy="22%" r="1" fill="#fff" opacity="0.055"/><circle cx="34%" cy="58%" r="1" fill="#fff" opacity="0.032"/><circle cx="84%" cy="83%" r="1" fill="#fff" opacity="0.058"/><circle cx="22%" cy="99%" r="1" fill="#fff" opacity="0.027"/><circle cx="98%" cy="44%" r="1" fill="#fff" opacity="0.033"/><circle cx="28%" cy="0%" r="1" fill="#fff" opacity="0.042"/><circle cx="5%" cy="42%" r="1" fill="#fff" opacity="0.056"/><circle cx="31%" cy="10%" r="1" fill="#fff" opacity="0.03"/><circle cx="51%" cy="74%" r="1" fill="#fff" opacity="0.026"/><circle cx="63%" cy="86%" r="1" fill="#fff" opacity="0.056"/><circle cx="94%" cy="67%" r="1" fill="#fff" opacity="0.06"/><circle cx="34%" cy="66%" r="1" fill="#fff" opacity="0.039"/><circle cx="63%" cy="8%" r="1" fill="#fff" opacity="0.027"/><circle cx="86%" cy="59%" r="1" fill="#fff" opacity="0.056"/>
+  <g transform="translate(300.0,370.0) scale(2.05)" fill="none" stroke="#C5A059" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-44,-58 L-18,-66 Q0,-50 18,-66 L44,-58 L62,-26 L42,-12 L42,80 L-42,80 L-42,-12 L-62,-26 Z"/>
+      <path d="M-18,-66 Q0,-44 18,-66"/>
+    </g>
+  <rect x="40" y="40" width="520" height="720" fill="none" stroke="#C5A059" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="300.0" y="690" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="44" fill="#F4F1EA" letter-spacing="1">Merino Crew Knit</text>
+  <text x="300.0" y="728" text-anchor="middle" font-family="Jost, Helvetica, Arial, sans-serif" font-size="15" fill="#C5A059" letter-spacing="5">KNITWEAR</text>
+</svg>
