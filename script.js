@@ -226,6 +226,9 @@ const CONFIG = {
   function img(src, alt, cls = "") {
     return `<img src="${src}" alt="${alt}" class="${cls} fade-img" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.classList.add('is-loaded')" />`;
   }
+  function markLoadedImages(scope = document) {
+    $$("img.fade-img", scope).forEach(im => { if (im.complete) im.classList.add("is-loaded"); });
+  }
 
   /* ================= RENDER: BRAND / NAV / FOOTER ================= */
   function renderChrome() {
@@ -406,6 +409,7 @@ const CONFIG = {
       `<p class="drawer__empty">No products in this category yet.</p>`;
     bindCardEvents($("#productGrid"));
     observeCards();
+    markLoadedImages($("#productGrid"));
   }
 
   /* ================= NEW ARRIVALS + BEST SELLERS ================= */
@@ -889,6 +893,7 @@ const CONFIG = {
     initLoader();
 
     updateCount();
+    markLoadedImages();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

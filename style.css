@@ -257,24 +257,35 @@ h1, h2, h3, h4, p { margin: 0; }
 .header.is-hidden { transform: translateY(-110%); }
 .header__inner {
   height: var(--header-h);
-  display: flex; align-items: center; gap: 18px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
 }
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
-  margin-right: auto;
+  justify-self: start;
 }
-.brand__mark { width: 36px; height: 36px; }
+.brand__mark { width: 36px; height: 36px; flex-shrink: 0; }
 .brand__name {
   font-family: var(--font-display);
-  font-size: 1.45rem; font-weight: 600; letter-spacing: 0.08em;
+  font-size: 1.35rem; font-weight: 600; letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 .nav {
-  display: none; gap: 22px; align-items: center;
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  align-items: center;
+  justify-self: center;
+  max-width: 100%;
 }
 .nav a {
-  font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--text-2); position: relative; padding: 6px 0;
   transition: color 0.25s;
+  white-space: nowrap;
 }
 .nav a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
@@ -283,16 +294,39 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .nav a:hover, .nav a.is-active { color: var(--text); }
 .nav a:hover::after, .nav a.is-active::after { transform: scaleX(1); }
-.header__actions { display: flex; align-items: center; gap: 2px; }
-.nav__burger { display: inline-grid; }
+.header__actions {
+  display: flex; align-items: center; gap: 2px;
+  justify-self: end;
+}
+.nav__burger {
+  display: inline-grid;
+  grid-column: 1;
+  order: -1;
+}
+.header__inner > .nav__burger { justify-self: start; }
 .header__account { display: none; }
+@media (max-width: 979px) {
+  .header__inner {
+    grid-template-columns: auto 1fr auto;
+  }
+  .header__inner > .nav__burger { grid-column: 1; grid-row: 1; }
+  .header__inner > .brand { grid-column: 2; justify-self: center; }
+  .header__inner > .nav { display: none; }
+  .header__inner > .header__actions { grid-column: 3; }
+}
 @media (min-width: 980px) {
   .nav { display: flex; }
-  .nav__burger { display: none; }
+  .nav__burger { display: none !important; }
   .header__account { display: inline-grid; }
-  .brand { margin-right: 0; position: absolute; left: 50%; transform: translateX(-50%); }
-  .header__inner { position: relative; }
-  .nav { margin-right: auto; }
+  .header__inner {
+    grid-template-columns: minmax(160px, auto) 1fr minmax(160px, auto);
+  }
+  .brand { justify-self: start; }
+}
+@media (min-width: 1100px) {
+  .nav { gap: 10px 22px; }
+  .nav a { font-size: 0.76rem; }
+  .brand__name { font-size: 1.45rem; }
 }
 
 /* ---------- Mobile nav / overlay ---------- */
@@ -416,10 +450,10 @@ h1, h2, h3, h4, p { margin: 0; }
   font-weight: 500; line-height: 0.95; letter-spacing: -0.01em;
   max-width: 10ch;
 }
-.hero__title .line { display: block; overflow: hidden; }
+.hero__title .line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .hero__title .line > span {
   display: inline-block;
-  opacity: 0; transform: translateY(110%);
+  opacity: 0; transform: translateY(100%);
 }
 .hero__sub {
   margin-top: 22px; max-width: 36ch; color: #C8C4BA; font-weight: 300;
@@ -658,6 +692,10 @@ h1, h2, h3, h4, p { margin: 0; }
 
 .fade-img { opacity: 0; transition: opacity 0.45s ease; }
 .fade-img.is-loaded { opacity: 1; }
+/* Cached / already-decoded images still need a visible fallback */
+.cat-card .fade-img,
+.collection .fade-img,
+.insta-tile .fade-img { opacity: 1; }
 .card__img.fade-img { opacity: 0; }
 .card__img.fade-img.is-loaded { opacity: 1; }
 .card__img--back.fade-img.is-loaded { opacity: 0; }
@@ -1164,7 +1202,4 @@ h1, h2, h3, h4, p { margin: 0; }
   .hero__arrow { display: none; }
   .floaters { right: 12px; bottom: 80px; }
   .floater, .to-top { width: 44px; height: 44px; }
-}
-@media (min-width: 700px) and (max-width: 979px) {
-  .header__account { display: inline-grid; }
 }
