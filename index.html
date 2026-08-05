@@ -1,253 +1,394 @@
-#!/usr/bin/env python3
-"""Generate self-contained, on-brand SVG placeholder assets for the MAISON NOIR site.
-Aesthetic: ink-black / champagne-gold editorial luxury. Everything is vector so the
-site stays fast, crisp on retina, and works fully offline."""
-import os, math, random
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- ============================================================
+       MAISON NOIR — Premium Menswear
+       index.html · structure only. ALL content is driven by the
+       CONFIG object at the top of script.js (single source of truth).
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0B" />
 
-A = "assets"
-os.makedirs(A, exist_ok=True)
-random.seed(7)
+  <!-- ---------- SEO ---------- -->
+  <title>Maison Noir — Modern Luxury Menswear | Shirts, Suits, Denim & More</title>
+  <meta name="description" content="Maison Noir is a premium men's clothing brand. Shop tailored blazers, heritage shirts, selvedge denim, footwear and accessories. Free shipping, easy returns, secure checkout." />
+  <meta name="keywords" content="men's clothing, luxury menswear, blazers, shirts, jeans, trousers, hoodies, ethnic wear, shoes, accessories" />
+  <meta name="author" content="Maison Noir" />
+  <link rel="canonical" href="https://www.maisonnoir.example/" />
+  <meta name="robots" content="index, follow" />
 
-GOLD = "#C5A059"
-GOLD_HI = "#E4C580"
-INK = "#0A0A0B"
-INK2 = "#17171A"
-INK3 = "#222227"
-PAPER = "#F4F1EA"
+  <!-- ---------- Open Graph / Twitter ---------- -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Maison Noir — Modern Luxury Menswear" />
+  <meta property="og:description" content="Tailored blazers, heritage shirts, selvedge denim and more. Designed for the modern man." />
+  <meta property="og:image" content="assets/og-image.svg" />
+  <meta property="og:url" content="https://www.maisonnoir.example/" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-def write(name, svg):
-    with open(os.path.join(A, name), "w") as f:
-        f.write(svg.strip() + "\n")
+  <!-- ---------- Icons ---------- -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/logo.svg" />
 
-# ---------------------------------------------------------------- garment silhouettes
-def shirt(cx, cy, s, col):
-    return f'''<g transform="translate({cx},{cy}) scale({s})" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M-46,-58 L-20,-70 L-8,-58 L0,-50 L8,-58 L20,-70 L46,-58 L60,-30 L40,-16 L36,-22 L36,80 L-36,80 L-36,-22 L-40,-16 L-60,-30 Z"/>
-      <path d="M-20,-70 L-8,-58 L0,-50 L8,-58 L20,-70"/>
-      <line x1="0" y1="-50" x2="0" y2="78"/>
-    </g>'''
+  <!-- ---------- Fonts (Google) ---------- -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-def tee(cx, cy, s, col):
-    return f'''<g transform="translate({cx},{cy}) scale({s})" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M-44,-58 L-18,-66 Q0,-50 18,-66 L44,-58 L62,-26 L42,-12 L42,80 L-42,80 L-42,-12 L-62,-26 Z"/>
-      <path d="M-18,-66 Q0,-44 18,-66"/>
-    </g>'''
+  <!-- ---------- Font Awesome (free) ---------- -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3w6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-def jacket(cx, cy, s, col):
-    return f'''<g transform="translate({cx},{cy}) scale({s})" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M-48,-58 L-18,-68 L0,-44 L18,-68 L48,-58 L62,-26 L44,-12 L44,82 L4,82 L4,-30 L-4,-30 L-4,82 L-44,82 L-44,-12 L-62,-26 Z"/>
-      <path d="M-18,-68 L-2,-30 M18,-68 L2,-30"/>
-      <circle cx="-2" cy="6" r="1.6" fill="{col}"/><circle cx="-2" cy="30" r="1.6" fill="{col}"/><circle cx="-2" cy="54" r="1.6" fill="{col}"/>
-    </g>'''
+  <link rel="stylesheet" href="style.css" />
 
-def jeans(cx, cy, s, col):
-    return f'''<g transform="translate({cx},{cy}) scale({s})" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M-40,-70 L40,-70 L40,-50 L36,86 L8,86 L0,-10 L-8,86 L-36,86 L-40,-50 Z"/>
-      <line x1="-40" y1="-58" x2="40" y2="-58"/>
-      <line x1="0" y1="-58" x2="0" y2="-10"/>
-    </g>'''
+  <!-- ---------- Structured data (SEO) ---------- -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Maison Noir",
+    "description": "Premium men's clothing brand.",
+    "image": "assets/og-image.svg",
+    "priceRange": "$$$",
+    "currenciesAccepted": "USD",
+    "paymentAccepted": "Credit Card, UPI, Net Banking"
+  }
+  </script>
+</head>
 
-def trouser(cx, cy, s, col):
-    return f'''<g transform="translate({cx},{cy}) scale({s})" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M-34,-72 L34,-72 L40,-54 L34,88 L6,88 L0,-4 L-6,88 L-34,88 L-40,-54 Z"/>
-      <line x1="-34" y1="-60" x2="34" y2="-60"/>
-    </g>'''
+<body>
+  <!-- Accessibility: skip link -->
+  <a href="#main" class="skip-link">Skip to content</a>
 
-def hoodie(cx, cy, s, col):
-    return f'''<g transform="translate({cx},{cy}) scale({s})" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M-46,-52 L-20,-72 Q0,-58 20,-72 L46,-52 L62,-22 L44,-8 L44,82 L-44,82 L-44,-8 L-62,-22 Z"/>
-      <path d="M-20,-72 Q0,-40 20,-72"/>
-      <path d="M-16,-44 Q0,-30 16,-44" />
-      <rect x="-22" y="34" width="44" height="26" rx="3"/>
-    </g>'''
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-def shoe(cx, cy, s, col):
-    return f'''<g transform="translate({cx},{cy}) scale({s})" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M-70,24 Q-72,-2 -52,-6 L-30,-10 Q-14,-30 6,-26 L18,-6 Q56,-2 70,18 Q72,30 58,32 L-58,32 Q-70,32 -70,24 Z"/>
-      <path d="M-52,-6 L-44,18 M-30,-10 L-24,20 M-6,-22 L0,18"/>
-      <line x1="-66" y1="32" x2="70" y2="32"/>
-    </g>'''
+  <!-- Page loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__mark">
+      <span class="loader__letter">M</span>
+      <span class="loader__ring"></span>
+    </div>
+    <p class="loader__word">MAISON&nbsp;NOIR</p>
+  </div>
 
-def accessory(cx, cy, s, col):  # watch / belt buckle motif
-    return f'''<g transform="translate({cx},{cy}) scale({s})" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <rect x="-30" y="-30" width="60" height="60" rx="14"/>
-      <rect x="-18" y="-58" width="36" height="30" rx="6"/>
-      <rect x="-18" y="28" width="36" height="30" rx="6"/>
-      <circle cx="0" cy="0" r="3" fill="{col}"/>
-      <line x1="0" y1="0" x2="0" y2="-16"/><line x1="0" y1="0" x2="12" y2="6"/>
-    </g>'''
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <div class="announce" id="announce" role="region" aria-label="Promotions">
+    <button class="announce__nav" data-announce="prev" aria-label="Previous offer"><i class="fa-solid fa-chevron-left"></i></button>
+    <p class="announce__text" id="announceText"></p>
+    <button class="announce__nav" data-announce="next" aria-label="Next offer"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
 
-def ethnic(cx, cy, s, col):  # kurta
-    return f'''<g transform="translate({cx},{cy}) scale({s})" fill="none" stroke="{col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M-44,-58 L-18,-68 L0,-52 L18,-68 L44,-58 L56,-28 L40,-16 L40,92 L-40,92 L-40,-16 L-56,-28 Z"/>
-      <path d="M0,-52 L0,92"/>
-      <path d="M0,-52 L-14,-30 M0,-52 L14,-30"/>
-      <circle cx="0" cy="-18" r="1.4" fill="{col}"/><circle cx="0" cy="0" r="1.4" fill="{col}"/><circle cx="0" cy="18" r="1.4" fill="{col}"/>
-    </g>'''
+  <!-- ================= HEADER / NAV ================= -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <button class="icon-btn nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <i class="fa-solid fa-bars"></i>
+      </button>
 
-GARMENTS = {
- "shirt": shirt, "tee": tee, "jacket": jacket, "jeans": jeans,
- "trouser": trouser, "hoodie": hoodie, "shoe": shoe, "accessory": accessory, "ethnic": ethnic
-}
+      <a class="brand" href="#home" aria-label="Maison Noir home">
+        <img src="assets/logo.svg" alt="" class="brand__mark" width="40" height="40" />
+        <span class="brand__name" id="brandName"></span>
+      </a>
 
-def grain(seed, n=42):
-    random.seed(seed)
-    dots = []
-    for _ in range(n):
-        x = random.randint(0, 100); y = random.randint(0, 100)
-        o = round(random.uniform(0.02, 0.06), 3)
-        dots.append(f'<circle cx="{x}%" cy="{y}%" r="1" fill="#fff" opacity="{o}"/>')
-    return "".join(dots)
+      <nav class="nav" id="primaryNav" aria-label="Primary"></nav>
 
-# ---------------------------------------------------------------- product cards (front/back)
-def product_svg(garment, tint1, tint2, label, sub, w=600, h=800, seed=1):
-    fn = GARMENTS.get(garment, shirt)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">
-  <defs>
-    <linearGradient id="bg{seed}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{tint1}"/><stop offset="1" stop-color="{tint2}"/>
-    </linearGradient>
-    <radialGradient id="vig{seed}" cx="50%" cy="38%" r="70%">
-      <stop offset="0" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#000" stop-opacity="0.30"/>
-    </radialGradient>
-  </defs>
-  <rect width="{w}" height="{h}" fill="url(#bg{seed})"/>
-  <rect width="{w}" height="{h}" fill="url(#vig{seed})"/>
-  {grain(seed)}
-  {fn(w/2, h/2-30, 2.05, GOLD)}
-  <rect x="40" y="40" width="{w-80}" height="{h-80}" fill="none" stroke="{GOLD}" stroke-opacity="0.28" stroke-width="1"/>
-  <text x="{w/2}" y="{h-110}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="44" fill="#F4F1EA" letter-spacing="1">{label}</text>
-  <text x="{w/2}" y="{h-72}" text-anchor="middle" font-family="Jost, Helvetica, Arial, sans-serif" font-size="15" fill="{GOLD}" letter-spacing="5">{sub}</text>
-</svg>'''
+      <div class="header__actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="icon-btn" id="wishlistToggle" aria-label="Open wishlist">
+          <i class="fa-regular fa-heart"></i><span class="badge" id="wishCount">0</span>
+        </button>
+        <button class="icon-btn" id="cartToggle" aria-label="Open shopping cart">
+          <i class="fa-solid fa-bag-shopping"></i><span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn header__account" id="accountToggle" aria-label="Account"><i class="fa-regular fa-user"></i></button>
+      </div>
+    </div>
+  </header>
 
-# Palette pairs for product variety (front)
-PAIRS = [
-    ("#1b1b20", "#0c0c0f"), ("#23201b", "#100e0b"), ("#1a2024", "#0b0e10"),
-    ("#221b1f", "#100b0e"), ("#1d211c", "#0c0f0b"), ("#202020", "#0d0d0d"),
-]
+  <!-- Mobile slide-in nav -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav__head">
+      <span class="brand__name" id="brandNameMobile"></span>
+      <button class="icon-btn" id="mobileClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="mobile-nav__links" id="mobileNavLinks" aria-label="Mobile"></nav>
+    <div class="mobile-nav__foot" id="mobileNavFoot"></div>
+  </div>
+  <div class="overlay" id="overlay" hidden></div>
 
-# 16 featured products: garment + label
-PRODUCTS = [
-    ("jacket","The Noir Blazer","TAILORED"),
-    ("shirt","Oxford Heritage Shirt","ESSENTIALS"),
-    ("tee","Pima Cotton Tee","BASICS"),
-    ("jeans","Selvedge Denim","DENIM"),
-    ("trouser","Wool Pleated Trouser","FORMAL"),
-    ("hoodie","Heavyweight Hoodie","STREET"),
-    ("jacket","Suede Bomber","OUTERWEAR"),
-    ("shoe","Leather Derby","FOOTWEAR"),
-    ("shirt","Linen Resort Shirt","SUMMER"),
-    ("tee","Merino Crew Knit","KNITWEAR"),
-    ("accessory","Gold Dial Watch","ACCESSORIES"),
-    ("ethnic","Silk Bandhgala","ETHNIC"),
-    ("jacket","Quilted Field Jacket","OUTERWEAR"),
-    ("jeans","Tapered Black Jean","DENIM"),
-    ("shoe","Suede Loafer","FOOTWEAR"),
-    ("trouser","Cashmere Joggers","LEISURE"),
-]
-for i,(g,label,sub) in enumerate(PRODUCTS, start=1):
-    p1,p2 = PAIRS[i % len(PAIRS)]
-    write(f"product-{i:02d}.svg", product_svg(g, p1, p2, label, sub, seed=i))
-    # back / hover image: warmer gold-washed alt
-    write(f"product-{i:02d}-b.svg", product_svg(g, "#2a2118", "#120d07", label, "ALT VIEW", seed=i+50))
+  <!-- Search overlay -->
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-overlay__inner">
+      <label for="searchInput" class="sr-only">Search products</label>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" placeholder="Search for shirts, blazers, denim…" autocomplete="off" />
+        <button class="icon-btn" id="searchClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="search-hint">Popular: <span id="searchSuggest"></span></p>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
 
-# ---------------------------------------------------------------- category tiles
-CATS = [
-    ("shirt","Shirts"),("tee","T-Shirts"),("jeans","Jeans"),("trouser","Trousers"),
-    ("jacket","Blazers"),("jacket","Jackets"),("hoodie","Hoodies"),("ethnic","Ethnic Wear"),
-    ("shoe","Shoes"),("accessory","Accessories"),
-]
-def category_svg(garment, label, seed):
-    fn = GARMENTS.get(garment, shirt)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 640" role="img" aria-label="{label} category">
-  <defs><linearGradient id="c{seed}" x1="0" y1="0" x2="0.6" y2="1">
-    <stop offset="0" stop-color="#1a1a1f"/><stop offset="1" stop-color="#08080a"/></linearGradient></defs>
-  <rect width="500" height="640" fill="url(#c{seed})"/>
-  {grain(seed*3)}
-  {fn(250, 300, 1.9, GOLD)}
-  <text x="40" y="600" font-family="Cormorant Garamond, serif" font-size="30" fill="#F4F1EA">{label}</text>
-</svg>'''
-for i,(g,label) in enumerate(CATS, start=1):
-    write(f"category-{i:02d}.svg", category_svg(g, label, i))
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home" aria-label="Featured collections">
+      <div class="hero__slides" id="heroSlides"></div>
+      <div class="hero__dots" id="heroDots" role="tablist" aria-label="Hero slides"></div>
+      <button class="hero__arrow hero__arrow--prev" data-hero="prev" aria-label="Previous slide"><i class="fa-solid fa-arrow-left"></i></button>
+      <button class="hero__arrow hero__arrow--next" data-hero="next" aria-label="Next slide"><i class="fa-solid fa-arrow-right"></i></button>
+    </section>
 
-# ---------------------------------------------------------------- hero slides
-def hero_svg(seed, garment, kicker):
-    fn = GARMENTS.get(garment, jacket)
-    figs = "".join(
-        f'<g opacity="{round(0.05+0.04*k,2)}">{fn(300+k*430, 540+ (k%2)*20, 3.4, GOLD)}</g>'
-        for k in range(4)
-    )
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{kicker}">
-  <defs>
-    <linearGradient id="h{seed}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#101013"/><stop offset="0.55" stop-color="#0a0a0c"/><stop offset="1" stop-color="#1a150d"/>
-    </linearGradient>
-    <radialGradient id="hg{seed}" cx="68%" cy="40%" r="60%">
-      <stop offset="0" stop-color="{GOLD}" stop-opacity="0.16"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1920" height="1080" fill="url(#h{seed})"/>
-  <rect width="1920" height="1080" fill="url(#hg{seed})"/>
-  {grain(seed*5, 90)}
-  {figs}
-  {GARMENTS.get(garment, jacket)(1380, 540, 5.4, GOLD_HI)}
-  <line x1="0" y1="1078" x2="1920" y2="1078" stroke="{GOLD}" stroke-opacity="0.4" stroke-width="2"/>
-</svg>'''
-for i,(g,k) in enumerate([("jacket","AW Collection"),("shoe","Footwear Edit"),("ethnic","Ceremony")], start=1):
-    write(f"hero-{i}.svg", hero_svg(i, g, k))
+    <!-- ================= USP STRIP ================= -->
+    <section class="usp" aria-label="Service highlights">
+      <div class="container usp__row" id="uspRow"></div>
+    </section>
 
-# ---------------------------------------------------------------- collections (wide)
-def collection_svg(seed, garment, label):
-    fn = GARMENTS.get(garment, jacket)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{label}">
-  <defs><linearGradient id="col{seed}" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#1c1812"/><stop offset="1" stop-color="#090807"/></linearGradient></defs>
-  <rect width="900" height="600" fill="url(#col{seed})"/>{grain(seed*7,60)}
-  {fn(640, 320, 2.8, GOLD)}
-  <text x="60" y="540" font-family="Cormorant Garamond, serif" font-size="40" fill="#F4F1EA">{label}</text>
-</svg>'''
-for i,(g,l) in enumerate([("jacket","Monochrome"),("ethnic","Ceremony"),("shoe","Street Luxe")], start=1):
-    write(f"collection-{i}.svg", collection_svg(i, g, l))
+    <!-- ================= CATEGORIES ================= -->
+    <section class="section" id="shop">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">01 — Shop by</p>
+          <h2 class="section__title">Categories</h2>
+          <p class="section__sub">Curated departments, from sharp tailoring to relaxed weekend staples.</p>
+        </header>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
 
-# ---------------------------------------------------------------- instagram tiles
-for i in range(1,9):
-    g = ["shirt","tee","jacket","shoe","jeans","hoodie","accessory","ethnic"][i-1]
-    fn = GARMENTS.get(g, shirt)
-    write(f"insta-{i}.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Instagram post">
-  <defs><linearGradient id="ig{i}" x1="0" y1="0" x2="1" y2="1">
-  <stop offset="0" stop-color="{PAIRS[i%len(PAIRS)][0]}"/><stop offset="1" stop-color="#0a0a0c"/></linearGradient></defs>
-  <rect width="400" height="400" fill="url(#ig{i})"/>{grain(i*11,30)}{fn(200,210,1.5,GOLD)}</svg>''')
+    <!-- ================= FEATURED PRODUCTS ================= -->
+    <section class="section section--tint" id="featured">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">02 — The Edit</p>
+          <h2 class="section__title">Featured Products</h2>
+          <p class="section__sub">Sixteen pieces our stylists are wearing this season.</p>
+        </header>
 
-# ---------------------------------------------------------------- review avatars
-NAMES = ["AR","DV","MK","SR","JP","LA"]
-for i,mono in enumerate(NAMES, start=1):
-    write(f"avatar-{i}.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Customer avatar">
-  <defs><linearGradient id="av{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23201b"/><stop offset="1" stop-color="#0c0c0f"/></linearGradient></defs>
-  <circle cx="60" cy="60" r="60" fill="url(#av{i})"/>
-  <circle cx="60" cy="60" r="58" fill="none" stroke="{GOLD}" stroke-opacity="0.5"/>
-  <text x="60" y="74" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="42" fill="{GOLD}">{mono}</text></svg>''')
+        <!-- Filter + sort toolbar -->
+        <div class="toolbar reveal" id="toolbar">
+          <div class="toolbar__filters" id="filterChips" role="tablist" aria-label="Filter by category"></div>
+          <div class="toolbar__sort">
+            <label for="sortSelect" class="sr-only">Sort products</label>
+            <i class="fa-solid fa-sliders"></i>
+            <select id="sortSelect">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="discount">Biggest Discount</option>
+            </select>
+          </div>
+        </div>
 
-# ---------------------------------------------------------------- brand wordmarks
-BRANDS = ["Nike","Adidas","Puma","Levi's","Allen Solly","Louis Philippe","Peter England","Tommy Hilfiger"]
-for i,b in enumerate(BRANDS, start=1):
-    write(f"brand-{i}.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 90" role="img" aria-label="{b}">
-  <rect width="260" height="90" fill="none"/>
-  <text x="130" y="56" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="34" letter-spacing="2" fill="currentColor">{b}</text></svg>''')
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
 
-# ---------------------------------------------------------------- logo + favicon + og
-LOGO = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Maison Noir monogram">
-  <circle cx="32" cy="32" r="30" fill="none" stroke="{GOLD}" stroke-width="1.6"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="600" font-size="34" fill="{GOLD}">M</text>
-</svg>'''
-write("logo.svg", LOGO)
-write("favicon.svg", LOGO)
+    <!-- ================= NEW ARRIVALS (slider) ================= -->
+    <section class="section" id="new">
+      <div class="container">
+        <header class="section__head section__head--row reveal">
+          <div>
+            <p class="eyebrow">03 — Just landed</p>
+            <h2 class="section__title">New Arrivals</h2>
+          </div>
+          <div class="slider-nav">
+            <button class="icon-btn round" data-slider="prev" aria-label="Scroll left"><i class="fa-solid fa-arrow-left"></i></button>
+            <button class="icon-btn round" data-slider="next" aria-label="Scroll right"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </header>
+        <div class="slider" id="arrivalsSlider" tabindex="0" aria-label="New arrivals, scrollable"></div>
+      </div>
+    </section>
 
-write("og-image.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Maison Noir">
-  <rect width="1200" height="630" fill="{INK}"/>{grain(99,70)}
-  <circle cx="600" cy="250" r="64" fill="none" stroke="{GOLD}" stroke-width="2.5"/>
-  <text x="600" y="276" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="74" fill="{GOLD}">M</text>
-  <text x="600" y="420" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="78" letter-spacing="8" fill="#F4F1EA">MAISON NOIR</text>
-  <text x="600" y="475" text-anchor="middle" font-family="Jost, sans-serif" font-size="24" letter-spacing="10" fill="{GOLD}">MODERN MENSWEAR</text>
-</svg>''')
+    <!-- ================= FLASH SALE ================= -->
+    <section class="flash" id="offers" aria-label="Flash sale">
+      <div class="container flash__inner reveal">
+        <div class="flash__copy">
+          <p class="eyebrow eyebrow--gold">Limited time</p>
+          <h2 class="section__title" id="flashTitle"></h2>
+          <p class="section__sub" id="flashSub"></p>
+          <div class="countdown" id="countdown" aria-live="polite"></div>
+          <a class="btn btn--gold" href="#featured">Shop the sale</a>
+        </div>
+        <div class="flash__items" id="flashItems"></div>
+      </div>
+    </section>
 
-print("Generated", len(os.listdir(A)), "asset files")
+    <!-- ================= BEST SELLERS ================= -->
+    <section class="section section--tint" id="bestsellers">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">04 — Loved most</p>
+          <h2 class="section__title">Best Sellers</h2>
+          <p class="section__sub">The pieces that keep selling out.</p>
+        </header>
+        <div class="product-grid product-grid--compact" id="bestsellerGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= COLLECTIONS ================= -->
+    <section class="section" id="collections">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">05 — Stories</p>
+          <h2 class="section__title">Collections</h2>
+        </header>
+        <div class="collections" id="collections"></div>
+      </div>
+    </section>
+
+    <!-- ================= BRANDS ================= -->
+    <section class="brands" aria-label="Featured brands">
+      <div class="container">
+        <p class="brands__label reveal">Featured brands</p>
+      </div>
+      <div class="marquee" aria-hidden="false">
+        <div class="marquee__track" id="brandTrack"></div>
+      </div>
+    </section>
+
+    <!-- ================= WHY CHOOSE US ================= -->
+    <section class="section section--tint" id="why">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">06 — The promise</p>
+          <h2 class="section__title">Why Choose Us</h2>
+        </header>
+        <div class="why-grid" id="whyGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= STATS / COUNTERS ================= -->
+    <section class="stats" aria-label="By the numbers">
+      <div class="container stats__row" id="statsRow"></div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">07 — In their words</p>
+          <h2 class="section__title">Customer Reviews</h2>
+        </header>
+        <div class="reviews" id="reviews">
+          <div class="reviews__track" id="reviewTrack"></div>
+          <div class="reviews__nav">
+            <button class="icon-btn round" data-review="prev" aria-label="Previous review"><i class="fa-solid fa-arrow-left"></i></button>
+            <div class="reviews__dots" id="reviewDots"></div>
+            <button class="icon-btn round" data-review="next" aria-label="Next review"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INSTAGRAM ================= -->
+    <section class="section section--tint" id="lookbook">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">08 — Follow along</p>
+          <h2 class="section__title" id="instaTitle"></h2>
+        </header>
+      </div>
+      <div class="insta-grid" id="instaGrid"></div>
+    </section>
+
+    <!-- ================= NEWSLETTER ================= -->
+    <section class="newsletter" id="newsletter">
+      <div class="container newsletter__inner reveal">
+        <h2 class="newsletter__title">Join the Maison</h2>
+        <p class="newsletter__sub">Early access to drops, private sales and styling notes. No noise.</p>
+        <div class="newsletter__form">
+          <label for="newsEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsEmail" placeholder="your@email.com" />
+          <button class="btn btn--gold" id="newsBtn">Subscribe</button>
+        </div>
+        <p class="newsletter__note" id="newsNote" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#home"><img src="assets/logo.svg" alt="" width="40" height="40" /><span class="brand__name" id="brandNameFoot"></span></a>
+        <p class="footer__tag" id="footerTag"></p>
+        <div class="footer__contact" id="footerContact"></div>
+        <div class="socials" id="socials"></div>
+      </div>
+      <div class="footer__cols" id="footerCols"></div>
+    </div>
+    <div class="footer__pay">
+      <div class="container footer__pay-inner">
+        <div class="pay-icons" id="payIcons" aria-label="Accepted payments"></div>
+        <p class="footer__copy" id="footerCopy"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING ACTIONS ================= -->
+  <div class="floaters">
+    <a class="floater floater--wa" id="waFloat" aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+    <a class="floater floater--call" id="callFloat" aria-label="Call us"><i class="fa-solid fa-phone"></i></a>
+    <button class="floater floater--chat" id="chatFloat" aria-label="Open live chat"><i class="fa-regular fa-comment-dots"></i></button>
+  </div>
+  <button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- Live chat widget (placeholder) -->
+  <div class="chat-widget" id="chatWidget" aria-hidden="true">
+    <div class="chat-widget__head">
+      <span><i class="fa-solid fa-headset"></i> Concierge</span>
+      <button class="icon-btn" id="chatClose" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="chat-widget__body" id="chatBody"></div>
+    <div class="chat-widget__foot">
+      <input type="text" id="chatInput" placeholder="Type a message…" />
+      <button class="icon-btn" id="chatSend" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- ================= CART DRAWER ================= -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer__head">
+      <h3>Your Bag</h3>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer__body" id="cartBody"></div>
+    <div class="drawer__foot" id="cartFoot"></div>
+  </aside>
+
+  <!-- ================= WISHLIST DRAWER ================= -->
+  <aside class="drawer" id="wishDrawer" aria-hidden="true" aria-label="Wishlist">
+    <div class="drawer__head">
+      <h3>Wishlist</h3>
+      <button class="icon-btn" id="wishClose" aria-label="Close wishlist"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer__body" id="wishBody"></div>
+  </aside>
+
+  <!-- ================= QUICK VIEW MODAL ================= -->
+  <div class="modal" id="quickView" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product quick view">
+    <div class="modal__panel" id="quickViewPanel"></div>
+  </div>
+
+  <!-- ================= COOKIE CONSENT ================= -->
+  <div class="cookie" id="cookie" aria-hidden="true">
+    <p>We use cookies to elevate your experience. By continuing you agree to our <a href="#">privacy policy</a>.</p>
+    <div class="cookie__actions">
+      <button class="btn btn--ghost btn--sm" id="cookieDecline">Decline</button>
+      <button class="btn btn--gold btn--sm" id="cookieAccept">Accept</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
